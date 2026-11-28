@@ -19,6 +19,10 @@
 | --- | --- | --- | --- | --- |
 | C-1 | 任务区不出现外部仓库实名 | 写 `.tasks/` 文本时：指称外部仓库一律用通用措辞（接入方仓库 / 被参考仓库），不写实名 | common | [common.md](./common.md) |
 | C-2 | 路径书写与归档归一 | 写仓库引用时：用仓库根相对路径；任务进行中可留本机资源路径，归档时归一为 `<本机>/…`、`~/` 或 `%USERPROFILE%` | common | [common.md](./common.md) |
+| C-3 | 多版本环境测试 | 改运行期下限或依赖时：CI 矩阵覆盖 PHP 8.2–8.5，同一 `verify` 在本地逐版本复跑，下限变更须有实测记录 | common | [common.md](./common.md)、`.github/workflows/ci.yml` |
+| C-4 | 发版链路 | 发版时：变更说明 → 版本 → CHANGELOG → 升级对照 → 标签；由 `sync-version` 与 `check-changelog-doc` 守护 | common | [common.md](./common.md)、`scripts/sync-version.mjs` |
+| C-5 | 多方一致 | 改能力时：能力、文档与升级指南逐面核对；由 `fxyin parity`、`fxyin scan`、`docs titles` 与更新日志镜像共同守护 | common | [common.md](./common.md)、`scripts/verify.mjs` |
+| C-6 | 迁移备份 | 写升级与迁移时：先备份、失败可回滚，升级文档给对照与检查清单 | common | [common.md](./common.md)、`docs/upgrade/` |
 
 ## 三、用法说明
 
