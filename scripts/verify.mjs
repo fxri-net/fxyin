@@ -77,6 +77,7 @@ const steps = [
   { label: "更新日志镜像（CHANGELOG → docs）", command: "node scripts/check-changelog-doc.mjs" },
   { label: "文档站主题一致（toolkit docs theme check）", run: checkDocsTheme },
   { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav },
+  { label: "文档站标题与索引一致", run: checkDocsTitles },
   // 该步含 docs:typecheck，本地跳过时文档类型检查一并跳过，由 CI 部署工作流每次推送全量构建兜底；
   // 产物断言必须晚于构建，故与构建串在同一步内执行
   { label: "文档站构建（类型检查 + 内链检查 + 404 排除）", run: buildAndCheckDocsDist, skip: skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、CHANGELOG.md、README.md、依赖清单" }
@@ -127,6 +128,17 @@ function checkDocsNav() {
   const probe = spawnSync("toolkit", ["docs", "nav", "--help"], { encoding: "utf8", shell: isWindows })
   if (probe.status !== 0) return { code: 0, output: "跳过文档站导航检查（未检测到 toolkit docs nav）" }
   return runCommand("toolkit", ["docs", "nav", "check"])
+}
+
+/**
+ * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过。
+ *
+ * @return {{code: number, output: string}} 退出码与输出
+ */
+function checkDocsTitles() {
+  const probe = spawnSync("toolkit", ["docs", "titles", "--help"], { encoding: "utf8", shell: isWindows })
+  if (probe.status !== 0) return { code: 0, output: "跳过文档站标题检查（未检测到 toolkit docs titles）" }
+  return runCommand("toolkit", ["docs", "titles", "check"])
 }
 
 /**

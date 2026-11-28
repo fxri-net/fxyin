@@ -133,13 +133,13 @@ PHP < 8.2 ─────────────── 是 → 先完成 PHP �
 
 | 文档 | 内容 |
 | --- | --- |
-| [接入形态手册](./runtime) | ThinkPHP 6、ThinkPHP 5、非 ThinkPHP、无 Composer 四类引导模板 |
-| [扩展目录迁移](./extend) | `extend/fxri/base` 与 `extend/fxri/data` 的逐项对照 |
+| [接入形态](./runtime) | ThinkPHP 6、ThinkPHP 5、非 ThinkPHP、无 Composer 四类引导模板 |
+| [扩展目录](./extend) | `extend/fxri/base` 与 `extend/fxri/data` 的逐项对照 |
 | [门面扩展](./extend-facade) | 旧 `Facade` 自定义门面的三种替代方案 |
-| [2.0 API 对照](./api) | 类映射、全局函数与响应异常 |
+| [API 对照](./api) | 类映射、全局函数与响应异常 |
 | [数字码对照](./codes) | 旧点分码与数字键到具名枚举的逐项对照 |
 | [门面方法对照](./facades) | 按门面类列出旧方法与新入口 |
-| [升级检查清单](./checklist) | 阶段 0–7 的可复制清单与基线模板 |
+| [检查清单](./checklist) | 阶段 0–7 的可复制清单与基线模板 |
 | [快速开始](../getting-started) | 2.0 的最小安装与装配 |
 
 ## 七、回滚

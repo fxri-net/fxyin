@@ -14,7 +14,7 @@ HTTP 层把一次请求的进出两端收敛成只读对象：入口是请求与
 | Cookie | `CookieJar`、`CookieOptions`、`SameSite` | 读写、删除与 HMAC 签名 |
 | 出站 | `HttpClient\Client`、`ClientFactory`、`HttpClient\Curl` | 包装 PSR-18 客户端，或直接以 URL 串发起请求，不绑定具体实现 |
 
-与相邻层的交界：`JsonFormatter` 的编码交给 `Fxri\Param\Json`（见[参数](./param)），`View` 用 `Fxri\File\Path::join()` 拼模板路径（见[文件](./file)）；内核只暴露 `httpClient()` 一个入口，装配方式见[内核与装配](./kernel)；异常到信封的映射在[接入](./integration)。
+与相邻层的交界：`JsonFormatter` 的编码交给 `Fxri\Param\Json`（见[参数](./param)），`View` 用 `Fxri\File\Path::join()` 拼模板路径（见[文件](./file)）；内核只暴露 `httpClient()` 一个入口，装配方式见[内核装配](./kernel)；异常到信封的映射在[接入](./integration)。
 
 PSR 相关能力都是可选的：`RequestContext::fromPsrRequest()` 与 `ServerContext::fromPsrRequest()` 只按方法名探测，没有 PSR-7 实现也能加载类；`HttpClient\Client` 与 `ClientFactory` 需要接口存在（`Psr\Http\Client\ClientInterface` 与 PSR-7 消息接口），未安装时调用即报错。
 

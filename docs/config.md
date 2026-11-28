@@ -6,9 +6,9 @@
 
 这一层由五部分组成：`Fxri\Config\Config` 是只读容器，`Fxri\Config\Store` 在只读容器之上提供运行期覆盖，`Fxri\Config\ConfigLoader` 负责从目录读取并叠加，`Fxri\Config\Environment` 把 `.env` 文本解析成键值对，`Fxri\Translation\ArrayTranslator` 与 `Fxri\Translation\Loader\PhpFileLoader` 负责语言词条。
 
-`Config` 是内核里唯一必传的服务（见[内核与装配](./kernel)）：`KernelBuilder::build()` 会调用 `ConfigLoader` 把磁盘上的配置读成 `Config`，业务代码再用 `$kernel->config()->get()` 取值。`Config` 也可以脱离内核直接构造，测试里给一份内存数组即可。
+`Config` 是内核里唯一必传的服务（见[内核装配](./kernel)）：`KernelBuilder::build()` 会调用 `ConfigLoader` 把磁盘上的配置读成 `Config`，业务代码再用 `$kernel->config()->get()` 取值。`Config` 也可以脱离内核直接构造，测试里给一份内存数组即可。
 
-`KernelBuilder` 默认装配的配置与关闭方式见[内核与装配](./kernel)；内核以 `config()` 暴露只读视图，以 `configStore()` 暴露可写覆盖层，运行期 `set()` 不会修改只读基底。
+`KernelBuilder` 默认装配的配置与关闭方式见[内核装配](./kernel)；内核以 `config()` 暴露只读视图，以 `configStore()` 暴露可写覆盖层，运行期 `set()` 不会修改只读基底。
 
 `ConfigLoader` 只认「目录 + `*.php` 文件」这一种组织方式，支持递归子目录，不支持其他格式；文件名与目录层级如何转成点号键见下方 `load()` 的规则。
 
