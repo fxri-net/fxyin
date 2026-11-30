@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
 import siteNav from '../site-nav.json'
+import { fxriMarkdownTables } from './theme/markdown-tables'
+import { widthInitHeadEntry } from './theme/width-init'
 
 // 站点描述与包信息共用一份，避免文档与 composer.json 描述漂移
 const DESCRIPTION = '风音框架：可被任意 PHP 框架无缝接入的辅助框架'
@@ -26,7 +28,11 @@ export default defineConfig({
   base,
   // 顶级开关：按 git 提交时间生成「最后更新于」（themeConfig.lastUpdated 仅控制文案）
   lastUpdated: true,
+  // 表格按内容自适应列宽，窄屏切换为卡片式，避免首屏二次重排
+  markdown: { config: (md) => md.use(fxriMarkdownTables) },
   head: [
+    // 首屏读取宽度偏好，避免窄屏默认宽度闪动
+    widthInitHeadEntry(),
     ['link', { rel: 'icon', href: `${base}logo.png` }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: '风音框架' }],

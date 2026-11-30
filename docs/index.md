@@ -22,27 +22,43 @@ features:
   - icon: 🧩
     title: 最小装配
     details: KernelBuilder 链式装配，配置目录、日志、翻译器、HTTP 客户端与适配器全部可选；内核不可变，只暴露读取入口。
+    link: ./kernel
+    linkText: 查看内核装配
   - icon: ✅
     title: 参数定义与校验
     details: 定义、校验、合并、挑选与 URL 拼装齐备，模式统一以具名枚举表达，不再依赖数字码与点分模式号。
+    link: ./param
+    linkText: 查看参数能力
   - icon: 🧮
     title: 数据字段表达式
     details: 字段表达式、空值策略、数据比对与树形结构转换，覆盖列表拼装与层级数据的常见处理。
+    link: ./data
+    linkText: 查看数据能力
   - icon: 🔗
     title: 链式 SQL 条件
     details: 条件构造与 MySQL 方言，SQL 片段与绑定参数一并产出，避免手工拼串带来的注入与转义问题。
+    link: ./sql
+    linkText: 查看 SQL 能力
   - icon: 🔐
     title: 安全能力
     details: 摘要、对称与非对称加解密、令牌一应俱全；1.x 密文可经 DesCipher 平滑迁移，不必一次性重刷数据。
+    link: ./security
+    linkText: 查看安全能力
   - icon: ✍️
     title: 文本与时间
     details: 字符串切割与拼装、编码转换、IP 换算、时间戳与粒度、UUID 生成，日常处理不必再各写一份。
+    link: ./text
+    linkText: 查看文本与时间
   - icon: 📁
     title: 文件与路径
     details: 目录读写、路径归一与拼接、MIME 识别，上传与静态资源场景无需另找实现。
+    link: ./file
+    linkText: 查看文件与路径
   - icon: 🌐
     title: HTTP 与视图
     details: 统一响应信封、请求与服务器上下文、Cookie、视图渲染，并可按需接入 PSR-18 客户端发起外部请求。
+    link: ./http
+    linkText: 查看 HTTP 与视图
 ---
 
 ## 30 秒上手

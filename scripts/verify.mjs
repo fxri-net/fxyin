@@ -142,14 +142,14 @@ function checkDocsTitles() {
 }
 
 /**
- * 文档站产物：全局 toolkit 可用时执行 docs dist check，未安装时打印跳过。
+ * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题），未安装时打印跳过。
  *
  * @return {{code: number, output: string}} 退出码与输出
  */
 function checkDocsDist() {
-  const probe = spawnSync("toolkit", ["docs", "dist", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) return { code: 0, output: "跳过文档站产物检查（未检测到 toolkit docs dist）" }
-  return runCommand("toolkit", ["docs", "dist", "check"])
+  const probe = spawnSync("toolkit", ["docs", "check", "--help"], { encoding: "utf8", shell: isWindows })
+  if (probe.status !== 0) return { code: 0, output: "跳过文档站产物检查（未检测到 toolkit docs check）" }
+  return runCommand("toolkit", ["docs", "check"])
 }
 
 /**
