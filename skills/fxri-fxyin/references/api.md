@@ -44,7 +44,7 @@ $clean = Pipeline::make(
 | 类 | 关键方法 | 要点 |
 | --- | --- | --- |
 | `Str` | `explode($separator, $value, $unique = true)`、`implode($glue, $values, $unique = true)`、`isLength()`、`length()`、`splice()` | 按 UTF-8 计长；`explode()` 分段 trim 后丢弃空段 |
-| `Encode` | `base64Encode/Decode`、`hexEncode/Decode`、`htmlEncode/Decode`、`queryEncode/Decode`、`urlEncode/Decode`、`convert()`、`encodeAll()`、`decodeAll()`、`letters()` | 查询串固定 RFC3986；`letters()` 中文按 GBK 区间取首字母 |
+| `Encode` | `base64Encode`、`base64Decode`、`hexEncode`、`hexDecode`、`htmlEncode`、`htmlDecode`、`queryEncode`、`queryDecode`、`urlEncode`、`urlDecode`、`convert()`、`encodeAll()`、`decodeAll()`、`letters()` | 查询串固定 RFC3986；`letters()` 中文按 GBK 区间取首字母 |
 | `Ip` | `toLong()`、`fromLong()`、`toBinary()`、`fromBinary()` | `toLong()` 只接受 IPv4 |
 | `Time` | `format()`、`parse()`、`milli()`、`milliFormat()`、`milliParse()`、`decompose()`、`duration()`、`truncate()`、`change()`、`range()`、`relative()` | 粒度用 `DateGranularity`，输出形态用 `TimeOutput` |
 | `Uuid` | `make(UuidMode $mode = UuidMode::Standard, ?string $seed = null, ?UuidStyle $style = null)`、`format($value, ?UuidStyle $style = null)` | `$seed` 为空取 `random_bytes`，否则用 `md5($seed)` |
@@ -70,7 +70,7 @@ $clean = Pipeline::make(
 | `ClientInfo` | `fromGlobals(IpSource $ipSource = IpSource::Remote, array $trustedProxies = [])`、`ip()`、`browser()`、`system()` | 可信代理只认 CIDR，裸 IP 永远匹配不上 |
 | `CookieJar` | `fromGlobals(?string $secret = null)`、`get()`、`set()`、`delete()`、`signed()`、`signedValue()` | 签名是名字与值的 HMAC-SHA256，未配密钥抛 `LogicException` |
 | `CookieOptions` | `make($expires = 0, $path = '/', $domain = '', $secure = false, $httpOnly = true, SameSite $sameSite = SameSite::Lax)` | `SameSite::None` 必须配 `secure` |
-| `HttpClient\Curl` | `request()`、`send()`、`download()` | URL 级入口，需 `ext-curl`；GET/HEAD 的数组数据拼进查询串 |
+| `HttpClient\Curl` | `request()`、`send()`、`download()` | URL 级入口，需 `ext-curl`；GET 与 HEAD 的数组数据拼进查询串 |
 | `HttpClient\Client` | `make($client)`、`send($request)`、`download()` | 包装 PSR-18 客户端，需对应接口已安装 |
 | `View` | `make($directory, Renderer $renderer)`、`render($template, $data = [])` | 只解析路径并校验越界，模板引擎由接入方实现 |
 
@@ -78,10 +78,10 @@ $clean = Pipeline::make(
 
 | 命名空间 | 类与方法 |
 | --- | --- |
-| `Support` | `Type` 的 `isBlank`、`isJson`、`isTime`、`isEmail`、`isIp`、`toInt`、`toString`；`Random::string()`；`Formatter::number()` / `size()`；`Dump::render()` / `write()` |
-| `Security` | `Cipher::encrypt()` / `decrypt()`、`Rsa` 的签名与加解密、`Hash::md5()`、`Token::make()` / `verify()`；旧密文与旧令牌分别用 `DesCipher`、`DesToken` |
-| `Sql` | `WhereBuilder` 链式条件、`StatementBuilder` 拼 insert/update、`Expression` 原生片段 |
+| `Support` | `Type` 的 `isBlank`、`isJson`、`isTime`、`isEmail`、`isIp`、`toInt`、`toString`；`Random::string()`；`Formatter::number()`、`size()`；`Dump::render()`、`write()` |
+| `Security` | `Cipher::encrypt()`、`decrypt()`、`Rsa` 的签名与加解密、`Hash::md5()`、`Token::make()`、`verify()`；旧密文与旧令牌分别用 `DesCipher`、`DesToken` |
+| `Sql` | `WhereBuilder` 链式条件、`StatementBuilder` 拼 insert 与 update、`Expression` 原生片段 |
 | `Config` | `Config::get()`、`Store::set()`、`ConfigLoader::load()`、`Environment::fromFile()` |
-| `Translation` | `ArrayTranslator::make()` / `fromDirectory()`、`Language`、`PhpFileLoader::loadDirectory()` |
+| `Translation` | `ArrayTranslator::make()`、`fromDirectory()`、`Language`、`PhpFileLoader::loadDirectory()` |
 
-各能力的完整参数表、枚举分支与注意事项回仓库文档：`docs/param.md`、`docs/data.md`、`docs/sql.md`、`docs/text.md`、`docs/file.md`、`docs/security.md`、`docs/http.md`、`docs/support.md`、`docs/config.md`、`docs/language.md`。
+本篇是安装后可直接读到的常用 API 速查。各能力的完整参数表、枚举分支与注意事项，源码仓库另有 `docs/param.md`、`docs/data.md`、`docs/sql.md`、`docs/text.md`、`docs/file.md`、`docs/security.md`、`docs/http.md`、`docs/support.md`、`docs/config.md`、`docs/language.md`；`docs/` 不随包分发，安装后读本篇即可。

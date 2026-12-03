@@ -14,6 +14,17 @@ composer require fxri/fxyin
 
 PSR 相关能力全部可选：`psr/http-client`、`psr/http-message`、`psr/http-factory` 及其实现（如 `symfony/http-client`、`nyholm/psr7`）缺省不装，只在使用 `Http\HttpClient\Client` 与 `ClientFactory` 的路径上才需要；`ext-curl` 只服务 URL 级的 `Http\HttpClient\Curl`。
 
+## 命令行入口
+
+安装后统一从 `fxyin` 入口调用：接入项目用 `php vendor/bin/fxyin <命令>`，本仓库内用 `php fxyin <命令>`。
+
+```bash
+# 统一命令行：接入项目用 vendor/bin/fxyin，仓库内用 php fxyin
+php vendor/bin/fxyin help            # 全部命令
+php vendor/bin/fxyin skills          # 安装 AI 技能入口薄壳
+php vendor/bin/fxyin skills --check  # 只校验，不一致以 1 退出
+```
+
 ## 内核装配
 
 装配入口是 `KernelBuilder`，构造方法私有，只能从 `make()` 进入；每个 `with*` 都返回新实例，可任意顺序链式调用，最后 `build()` 出内核。
@@ -44,7 +55,7 @@ echo $kernel->config()->get('app.name', '未命名');
 | `withTranslator(TranslatorInterface $translator)` | 注入 Symfony 翻译器，指定后 `trans()` 走该实例 |
 | `withHttpClient(object $client)` | 注入约定的 PSR-18 客户端，不做类型校验 |
 | `withAdapter(object $adapter)` | 注入接入方适配器，不做类型校验 |
-| `withoutDefaultConfig()` / `withoutBuiltinLanguage()` / `bare()` | 分别关闭内置配置、内置语言包，或两者都关 |
+| `withoutDefaultConfig()`、`withoutBuiltinLanguage()`、`bare()` | 分别关闭内置配置、内置语言包，或两者都关 |
 | `build()` | 读盘加载配置与语言并生成内核 |
 
 缺省装配会加载随包配置 `app`、`branch`、`env` 与内置中英文语言包；`build()` 每次都重新读盘，改完磁盘上的配置重新 `build()` 即生效，同一进程内多次构建得到互不相同的实例。
@@ -60,7 +71,7 @@ echo $kernel->config()->get('app.name', '未命名');
 | `language()` | 语言服务，关闭内置且未显式指定时为 `null` |
 | `logger()` | PSR-3 日志 |
 | `translator()` | Symfony 翻译器 |
-| `httpClient()` / `adapter()` | 注入的对象或 `null` |
+| `httpClient()`、`adapter()` | 注入的对象或 `null` |
 | `trans(string $id, array $parameters = [])` | 翻译词条 |
 
 ## 入口与命令行的共用方式
@@ -108,7 +119,7 @@ $bootstrap = Bootstrap::make(__DIR__)
 
 $kernel = $bootstrap->boot();
 
-// @ 参数写入 app.param.cli，并为 SERVER_NAME / REQUEST_URI 兜底
+// @ 参数写入 app.param.cli，并为 SERVER_NAME 与 REQUEST_URI 兜底
 $request = RequestContext::fromGlobals(Cli::serverDefaults($kernel->configStore()));
 ```
 
@@ -123,4 +134,4 @@ $request = RequestContext::fromGlobals(Cli::serverDefaults($kernel->configStore(
 - 误以为 `withConfigDir()` 是替换：它是追加，想覆盖某组配置要把覆盖目录放在后面。
 - `withHttpClient()` 与 `withAdapter()` 传错实现不会在装配期报错，只在使用处暴露。
 
-更完整的装配说明见仓库 `docs/kernel.md`，接入宿主框架见 `docs/integration.md`，启动器与命令见 `docs/application.md`。
+本篇是安装后可直接读到的装配说明。源码仓库另有更完整的 `docs/kernel.md` 讲装配、`docs/integration.md` 讲接入宿主框架、`docs/application.md` 讲启动器与命令；`docs/` 不随包分发，安装后读本篇即可。

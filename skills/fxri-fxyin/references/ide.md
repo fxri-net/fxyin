@@ -90,4 +90,4 @@ namespace PHPSTORM_META {
 - 文件必须放在项目根目录，PhpStorm 与 Intelephense 都按这个位置自动读取，放到别处不会被加载。
 - 本库不提供现成的 `.phpstorm.meta.php`，由接入项目自行生成并提交。
 
-完整示例与渲染细节见仓库 `docs/ide.md`。
+本篇是安装后可直接读到的生成与校验说明。源码仓库另有 `docs/ide.md` 提供完整示例与渲染细节；`docs/` 不随包分发，安装后读本篇即可。

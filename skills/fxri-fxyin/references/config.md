@@ -75,7 +75,7 @@ echo $kernel->config()->get('app.lang.default');        // 仍是基底值
 | --- | --- |
 | 行首 `export ` | 去掉，`export APP_ENV=dev` 等价 `APP_ENV=dev` |
 | 切分 | 以第一个 `=` 切分，左侧为键、右侧为值，两侧去空白 |
-| 引号 | 只去掉成对的单/双引号，不做转义还原 |
+| 引号 | 只去掉成对的单引号与双引号，不做转义还原 |
 | 行内注释 | 不处理，`APP_ENV=dev # 本地` 的值就是 `dev # 本地` |
 | 缺失文件 | `fromFile()` 返回空集合，不抛异常，路径写错会被误判成空文件 |
 
@@ -93,6 +93,6 @@ echo $kernel->config()->get('app.lang.default');        // 仍是基底值
 ## 注意事项
 
 - 配置文件名区分大小写（取决于文件系统），`App.php` 与 `app.php` 是两个顶级键。
-- 语言词条按「语言 / 域 / 词条」组织，`ArrayTranslator` 的缺省域是 `messages`，未命中原样返回词条本身。
+- 语言词条按「语言、域、词条」组织，`ArrayTranslator` 的缺省域是 `messages`，未命中原样返回词条本身。
 
-明细与全部字段见仓库 `docs/config.md`，语言相关见 `docs/language.md`。
+本篇是安装后可直接读到的配置说明。源码仓库另有 `docs/config.md` 提供全部字段明细、`docs/language.md` 讲语言相关；`docs/` 不随包分发，安装后读本篇即可。

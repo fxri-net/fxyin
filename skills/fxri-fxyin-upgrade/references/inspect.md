@@ -25,7 +25,7 @@ php vendor/bin/fxyin upgrade baseline --root=<项目> --check --baseline=<文件
 | 参数 | 说明 |
 | --- | --- |
 | `--root=<目录>` | 被检项目根目录，缺省为当前目录；不存在或不是目录时按用法错误退出 |
-| `--json` / `--markdown` | 输出格式，缺省 Markdown，两者互斥 |
+| `--json` 与 `--markdown` | 输出格式，缺省 Markdown，两者互斥 |
 | `--write` | 生成基线文件，父目录不存在会自动创建 |
 | `--check` | 按基线校验当前项目，只报结果不写文件 |
 | `--baseline=<文件>` | 基线文件路径，`baseline` 子命令必须显式给出 |
@@ -82,7 +82,7 @@ php vendor/bin/fxyin upgrade baseline --root=<项目> --check --baseline=<文件
 | --- | --- |
 | 0 | 执行成功；`--check` 时全部目录未超基线 |
 | 1 | `--check` 时有目录高于基线；`--write` 时序列化或写盘失败 |
-| 2 | 用法错误：子命令未知、`--root` 不可用、缺少 `--baseline`、`--write` 与 `--check` 未给，或基线文件不存在/不是合法 JSON/缺少 `directories` |
+| 2 | 用法错误：子命令未知、`--root` 不可用、缺少 `--baseline`、`--write` 与 `--check` 未给，或基线文件不存在、不是合法 JSON、缺少 `directories` |
 
 `--check` 的规则：任一目录计数高于基线即失败并列出超出项；低于基线只提示「可下调基线」。迁移完成后基线归零即可删除文件。
 
@@ -93,4 +93,4 @@ php vendor/bin/fxyin upgrade baseline --root=<项目> --check --baseline=<文件
 3. 流水线里把 `--check` 作为门禁，不在流水线里重新生成基线。
 4. 阶段 7 确认基线归零，再删除过渡层与旧目录。
 
-工具给出的是线索与计数，不替项目决定某个旧方法该替换成什么；对等矩阵与 API 对照是第二来源，见 `references/mapping.md` 与仓库 `docs/upgrade/api.md`、`docs/upgrade/parity.md`。
+工具给出的是线索与计数，不替项目决定某个旧方法该替换成什么；对等矩阵与 API 对照是第二来源，见 `references/mapping.md`。源码仓库另有 `docs/upgrade/api.md` 与 `docs/upgrade/parity.md`；`docs/` 不随包分发，安装后以 `references/mapping.md` 为准。

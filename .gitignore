@@ -3,6 +3,7 @@
 .archive.lock
 .toolkit/trash/
 .toolkit/backup/
+.toolkit/cache/
 .toolkit/skills.lock
 .toolkit/*.bak
 .toolkitrc.local.json

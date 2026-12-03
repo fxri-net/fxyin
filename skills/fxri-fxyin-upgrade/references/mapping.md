@@ -1,6 +1,6 @@
 # 门面与分域映射
 
-旧写法与新写法的逐项对照。完整对照表以仓库 `docs/upgrade/api.md` 为准，本页只保留高频项与判断原则。
+旧写法与新写法的逐项对照。完整对照表以源码仓库 `docs/upgrade/api.md` 为准，本页只保留高频项与判断原则；`docs/` 不随包分发，安装后以本页与 `references/` 为准。
 
 ## 一、命名空间与类
 
@@ -32,7 +32,7 @@
 
 | 旧写法 | 新写法 |
 | --- | --- |
-| 参数定形的 `1.1.x` 模式号 | `Shape` 链式组合（`merge()` / `only()` + 填充与转换方法） |
+| 参数定形的 `1.1.x` 模式号 | `Shape` 链式组合（`merge()`、`only()` + 填充与转换方法） |
 | URL 处理的 `1.1.1`、`1.2`、`2.1` | `Url::build()`、`Url::query()`、`Url::withQuery()` |
 | 条件构造的数字键 | `WhereBuilder` 链式方法 |
 | 响应模板 0–5、格式化 1–5 | `Envelope::toArray()` 固定五键 |
@@ -53,8 +53,8 @@
 | --- | --- |
 | 参数初始化 | `Application\Cli::parse()` + `Bootstrap::withCliArguments()` |
 | 参数定形 | `Definition` + `Shape`，多环用 `Pipeline` |
-| 数组化 / 对象化 | `Data\Cast::toArray()`、`Data\Cast::emptyToObject()` |
-| 取值挑选 | `Picker::pick()` / `Picker::pluck()` |
+| 数组化与对象化 | `Data\Cast::toArray()`、`Data\Cast::emptyToObject()` |
+| 取值挑选 | `Picker::pick()`、`Picker::pluck()` |
 | 数组追加 | `Merger::append()` |
 | 数组合并 | `Merger::merge()`、`Merger::mergeKeepBlank()` |
 | URL 处理 | `Url::build()`、`Url::query()`、`Url::withQuery()` |
@@ -65,13 +65,13 @@
 | 旧方法 | 新写法 |
 | --- | --- |
 | 条件构造与拼接 | `Sql\WhereBuilder`，绑定值随对象传递 |
-| 语句拼装 | `Sql\StatementBuilder::insert()` / `update()` |
+| 语句拼装 | `Sql\StatementBuilder::insert()`、`update()` |
 | 新旧数据比对 | `Data\Diff::make()`，无变化抛 `SameDataException` |
-| 层级查询 | `Data\Hierarchy::ancestors()` / `descendants()` |
-| 字段表达式 | `Data\Field::date()` / `json()` / `text()` / `distance()` / `division()` / `initial()` / `alias()` / `escape()` |
+| 层级查询 | `Data\Hierarchy::ancestors()`、`descendants()` |
+| 字段表达式 | `Data\Field::date()`、`json()`、`text()`、`distance()`、`division()`、`initial()`、`alias()`、`escape()` |
 | HTML 过滤 | `Data\Html::escape()`、`strip()` |
 | 列表转树 | `Data\Tree::fromList()`、`toList()` |
-| 行结构修复 | `Data\Param::repair()` / `filter()` / `missing()` / `exist()` |
+| 行结构修复 | `Data\Param::repair()`、`filter()`、`missing()`、`exist()` |
 
 旧的条件构造需要调用方自行维护字符串白名单，v2 由绑定参数覆盖转义，不再需要白名单。
 
@@ -79,7 +79,7 @@
 
 | 旧方法 | 新写法 |
 | --- | --- |
-| 字符串拆合 | `Text\Str::explode()` / `implode()` / `splice()` |
+| 字符串拆合 | `Text\Str::explode()`、`implode()`、`splice()` |
 | 长度校验 | `Text\Str::isLength()`、`length()` |
 | 编码转换与首字母 | `Text\Encode::letters()`、`letter()`、`convert()` |
 | 查询串编解码 | `Text\Encode::encodeAll()`、`decodeAll()`、`queryEncode()`、`queryDecode()` |
@@ -97,17 +97,17 @@
 | --- | --- |
 | 客户端地址 | `ClientInfo::ip()`；要整型再走 `Ip::toLong()` |
 | 浏览器与系统 | `ClientInfo::browser(CaseFormat::Original)`、`system()` |
-| 入参读取 | `RequestInput::all()` / `query()` / `post()` / `body()` / `cli()` / `only()` |
-| Cookie 读写 | `CookieJar::get()` / `set()` / `delete()` / `signed()` |
+| 入参读取 | `RequestInput::all()`、`query()`、`post()`、`body()`、`cli()`、`only()` |
+| Cookie 读写 | `CookieJar::get()`、`set()`、`delete()`、`signed()` |
 
 ## 七、Server
 
 | 旧方法 | 新写法 |
 | --- | --- |
-| 响应输出 | `Envelope::success()` / `failure()` + `Responder` |
+| 响应输出 | `Envelope::success()`、`failure()` + `Responder` |
 | 响应序列化 | `Envelope::toArray()`、`JsonFormatter::format()` |
 | 服务端变量 | `ServerContext::fromGlobals()`、`RequestContext::fromGlobals()` |
-| 请求方法与地址 | `RequestContext::method()` / `url()` / `header()` |
+| 请求方法与地址 | `RequestContext::method()`、`url()`、`header()` |
 | 分支解析 | `BranchContext::resolve()`，分支配置由调用方写入 `Config\Store` |
 | 系统标识 | PHP 原生 `PHP_OS_FAMILY` |
 | 公网地址 | `HttpClient\Curl` + `Json` 组合 |
@@ -118,7 +118,7 @@
 | --- | --- |
 | `is_blank`、`is_json`、`is_time`、`is_email`、`is_ip`、`is_mobile`、`is_url`、`is_zipcode` 等 | `Support\Type` 的同名 `is*` 方法 |
 | `fxy_json` | `Param\Json` |
-| `fxy_lang` | `Kernel::trans()` / `Translation\Language` |
+| `fxy_lang` | `Kernel::trans()`、`Translation\Language` |
 | `fxy_config` | `$kernel->config()->get()` |
 | `fxy_env` | `Config\Store` 的 `env` 命名空间 |
 | `fxy_cookie` | `CookieJar` |
@@ -133,4 +133,4 @@
 - 协议变更不回滚：框架升级与对外响应协议分开排期。
 - 过渡层只减不增：项目内适配层最终必须删除。
 
-更多差异与完整表见仓库 `docs/upgrade/api.md`，对等矩阵见 `docs/upgrade/parity.md`。
+更多差异与完整表见源码仓库 `docs/upgrade/api.md`，对等矩阵见 `docs/upgrade/parity.md`；`docs/` 不随包分发，安装后以本页与 `references/` 为准。

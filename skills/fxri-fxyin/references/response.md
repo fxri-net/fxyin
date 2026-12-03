@@ -23,8 +23,8 @@ Responder::make()->send(Envelope::success(['id' => 7], '获取成功'));
 | --- | --- |
 | `success(mixed $data = null, string $message = '', int $code = 200, array $extend = [], array $debug = [])` | 构造成功响应 |
 | `failure(int $code, string $message = '', mixed $data = null, array $extend = [], array $debug = [])` | 构造失败响应 |
-| `isSuccess()` / `code()` / `message()` / `data()` / `extend()` / `debug()` | 逐项读值 |
-| `toArray()` | 转五键数组；`extend` / `debug` 恒输出对象，空值 `{}`、列表归入 `items` |
+| `isSuccess()`、`code()`、`message()`、`data()`、`extend()`、`debug()` | 逐项读值 |
+| `toArray()` | 转五键数组；`extend`、`debug` 恒输出对象，空值 `{}`、列表归入 `items` |
 
 ## 分页四键
 
@@ -63,7 +63,7 @@ echo $responder->format(Envelope::failure(422, '参数不合法'));
 
 ## 调试字段
 
-- `extend` / `debug` 恒常输出对象：空值 `{}`，关联数组原样输出，列表归入保留键 `items`，不会出现对象 / 数组翻转或数字键。
+- `extend`、`debug` 恒常输出对象：空值 `{}`，关联数组原样输出，列表归入保留键 `items`，不会出现对象与数组翻转或数字键。
 - 旧协议的 `time` 没有专门字段，需要时由项目写入 `debug.time`。
 - 框架不设置 HTTP 状态码，成功与失败都按 200 输出；需要 401、404、422 等语义时由接入方调用 `http_response_code()` 或交给宿主异常映射。
 
@@ -74,4 +74,4 @@ echo $responder->format(Envelope::failure(422, '参数不合法'));
 - `JsonFormatter` 追加 `JSON_THROW_ON_ERROR`：`NAN`、非法 UTF-8 等会抛 `InvalidArgumentException`，不是静默输出 `false`。
 - 异常到信封的映射由接入层负责（`Fxri\Integration\ThinkPHP\ExceptionHandler`），框架自身只提供信封与输出器。
 
-完整参数表与逐条注意事项见仓库 `docs/http.md`；分页壳的字段语义见 `docs/data.md`。
+本篇是安装后可直接读到的完整参数表与注意事项。源码仓库另有 `docs/http.md` 提供更完整的 HTTP 说明、`docs/data.md` 讲分页壳的字段语义；`docs/` 不随包分发，安装后读本篇即可。

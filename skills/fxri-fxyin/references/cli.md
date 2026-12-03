@@ -7,7 +7,7 @@
 | 命令 | 随包 | 作用 |
 | --- | --- | --- |
 | `skills` | 是 | 安装 AI 技能入口薄壳，指向包内真源 |
-| `upgrade` | 是 | 1.x 升级体检：`profile` / `scan` / `baseline` |
+| `upgrade` | 是 | 1.x 升级体检：`profile`、`scan`、`baseline` |
 | `scan` | 是 | 扫描数字码等禁用写法 |
 | `package` | 否 | 发布包卫生检查，本仓专用 |
 | `parity` | 否 | 对等矩阵审计，本仓专用 |
@@ -38,4 +38,4 @@ php vendor/bin/fxyin scan app
 
 - 子目录调用要自己指对 `vendor/bin` 路径（`php ../vendor/bin/fxyin ...`），PHP 不会向上找 `vendor`。
 - 包无法替接入方注册 `composer fxyin`：Composer 只执行根项目的 scripts；需要时在项目根 `composer.json` 加 `"scripts": {"fxyin": "@php vendor/bin/fxyin"}`。
-- `package` / `parity` 依赖本仓库文件，接入项目看不到；随包域的实现文件若被误排除，入口直接报错。
+- `package`、`parity` 依赖本仓库文件，接入项目看不到；随包域的实现文件若被误排除，入口直接报错。
