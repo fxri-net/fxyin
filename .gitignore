@@ -8,6 +8,9 @@
 .toolkit/*.bak
 .toolkitrc.local.json
 .toolkitrc.*.bak
+.tmp-*
+# 第三方工具的本机运行态目录（缓存、记忆等，仅本机有效，不入库）
+.workbuddy/memory/
 
 # 2.0 起改为 Composer 包：依赖与依赖锁不入库，由各环境自行解析
 /vendor/
@@ -27,3 +30,8 @@
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
 /public/
+
+# @fxri/toolkit docs 忽略片段（VitePress 运行态，不入库）
+docs/.vitepress/cache
+docs/.vitepress/dist
+docs/.vitepress/.temp
