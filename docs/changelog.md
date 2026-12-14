@@ -38,15 +38,23 @@ search: false
 
 > 2026-11-27 发布
 
+### ✨ 新增功能
+
+- `scripts/bump-skill-entry-version.mjs`——薄壳模板变更时抬次版本并刷新渲染快照，防文案改了忘抬版本
+
 ### 🔧 功能调整
 
-- `fxri-fxyin` 与 `fxri-fxyin-upgrade` 的技能描述收敛为「做什么 / 不做什么」两句，触发词移入技能元数据，接入项目的技能薄壳不再背负整段关键词
-- 技能薄壳标记改为两段式 `v1.1`，旧 `v1` 按 `v1.0` 解析；重跑 `fxyin skills` 会把旧标记薄壳就地重写，不再当作项目自有文件跳过
-- `fxyin skills --check` 同时校验标记版本与正文一致性，逐条报出缺壳、版本不一致、正文与模板不一致并给出补齐命令
+- `fxri-fxyin` 与 `fxri-fxyin-upgrade` 的 description 由触发词墙收敛为做什么 / 不做什么两句，触发词移入 frontmatter `triggers`，消费项目里的技能薄壳不再背负整段关键词
+- 技能薄壳标记改两段式 `v1.1`，旧 `v1` 按 `v1.0` 解析；重跑 `fxyin skills` 会把旧标记壳就地重写，不再当作项目自有文件跳过
+- `fxyin skills --check` 扩展为「标记版本 + 正文逐字比对」双判据，逐条报出缺壳、标记版本不一致、正文与模板不一致并给出补齐命令
+
+### ⚡ 优化改进
+
+- `pnpm verify` 增加薄壳新鲜度检查，项目未安装本包薄壳时自动跳过
 
 ### 🐛 问题修复
 
-- `fxri-fxyin-upgrade` 技能的 6 处文档链接指向已不存在的旧页面，改为升级文档的实际页面（总览、清单、API 对照、对等矩阵、接入形态、扩展目录）
+- `fxri-fxyin-upgrade` 的 6 处文档链接指向不存在的旧文件名，改为 `docs/upgrade/` 下的实际页面（总览 / 清单 / API 对照 / 对等矩阵 / 接入形态 / 扩展目录）
 
 ## 2.2.10
 
@@ -54,7 +62,7 @@ search: false
 
 ### ⚡ 优化改进
 
-- composer 关键词补充 PHP 相关词条，便于按关键词检索
+- 补充 composer 关键词，与 package.json 元数据保持一致并便于按 PHP 检索
 
 ## 2.2.9
 
@@ -62,7 +70,8 @@ search: false
 
 ### 🔧 功能调整
 
-- 自带技能补齐 `tier` 元数据，技能结构校验通过
+- 本仓 toolkit 用法由 v1 等价替换为 v2（`task` / `skill` / `release`、`task.dir` 与忽略片段）
+- 自带技能补齐 `tier` 元数据，通过 `skill lint`
 
 ## 2.2.8
 
@@ -70,7 +79,8 @@ search: false
 
 ### 🐛 问题修复
 
-- `Envelope::toArray()` 的 `extend` / `debug` 统一为具名映射，空值输出 `{}`、列表归入保留键 `items`，不再出现对象 / 数组翻转与数字键；`extend()` / `debug()` 仍返回数组，PHP 侧取值方式不变
+- `Envelope::toArray()` 的 `extend` / `debug` 统一为具名映射，空值输出 `{}`、列表归入保留键 `items`，不再出现对象 / 数组翻转与数字键
+- `extend()` / `debug()` 仍返回数组，PHP 侧取值方式不变
 
 ### 📝 文档更新
 
@@ -81,13 +91,19 @@ search: false
 
 > 2026-11-13 发布
 
+### ⚡ 优化改进
+
+- 文档站导航与侧栏抽为 `docs/site-nav.json` 单一数据源，站点配置只做引用展开
+- 导航、主题与产物校验改由工具命令执行，删除三份本地校验脚本
+- `docs/.vitepress/tsconfig.json` 开启 `resolveJsonModule`，支持配置导入 JSON
+
 ## 2.2.6
 
 > 2026-11-06 发布
 
 ### ✨ 新增功能
 
-- 发版时自动回写 `Package::VERSION` 版本常量，不再人工补版本
+- `sync:version` 脚本，`changelog:version` 升版本后自动回写 `Package::VERSION`，发版不再人工补版本
 
 ## 2.2.5
 
@@ -95,17 +111,27 @@ search: false
 
 ### ✨ 新增功能
 
-- 文档站新增 404 兜底页
+- 文档站 404 兜底页与导航规范校验
+- 门禁补依赖安全公告检查（`composer audit`）
 
 ### 🔧 功能调整
 
-- 升级文档按主题拆为 API 对照、行为变更、数字码对照、门面方法对照、扩展迁移等页面，升级页标题统一去掉「升级 2.0：」前缀
+- `migration-2.0.md` 拆为 API 对照与行为变更两页，升级页标题统一去掉「升级 2.0：」前缀
 
 ### ⚡ 优化改进
 
-- 404 页不进入站内搜索索引与站点地图，避免被搜索引擎当正常页面收录
+- 文档站校验补 404 两条断言（`search: false`、`sitemap.transformItems`），并在构建后核验产物
+- CI 补 PR 专用文档站作业，部署链路在构建后断言产物，产物检查不再只存在于本地
+- 404 页加 `search: false`，不进入站内搜索索引
 - 升级相关页面统一迁入 `upgrade/` 目录，顶栏收敛为 5 项、侧栏重排为 5 组，参考内容按域嵌套
+- 404 页从站点地图过滤，避免被搜索引擎当正常页面收录
+- 升级文档按主题拆为 API 对照、数字码对照、门面方法对照、扩展迁移四页，单页不再超过 300 行
 - HTTP 页拆出 HTTP API 参考页，侧栏「升级」拆为「升级」与「迁移」两组，顶栏下拉补新页入口
+- `pnpm verify` 改为并发执行各验收步骤，输出按声明顺序回放并打印每步耗时
+
+### 🐛 问题修复
+
+- 产物断言改为从 `404.md` 读取一级标题比对搜索索引，避免改标题后检查静默失效
 
 ## 2.2.4
 
@@ -113,15 +139,23 @@ search: false
 
 ### ⚡ 优化改进
 
-- 统一 npm 包元数据（author、repository、homepage、keywords）
+- 统一 package.json 元数据（author、repository、homepage、keywords 与字段顺序）
+- toolkit 相关脚本改为显式探测全局命令，缺失时跳过
 
 ## 2.2.3
 
 > 2026-11-03 发布
 
+### ✨ 新增功能
+
+- `AGENTS.md` 补规则更新时间锚点与刷新纪律，便于判断规则快照是否失同步
+
 ### ⚡ 优化改进
 
+- CHANGELOG 文档镜像改用全局 `toolkit changelog doc`，删除本地重复脚本
+- 验收门禁在未安装全局 toolkit 时跳过镜像检查，远程 CI 不依赖该工具
 - 文档站顶部栏统一为「FAQ → 更新日志」，答疑下拉中的常见问题提升为独立 FAQ 入口
+- 文档站主题升到 1.1，渐变改为覆盖整页
 - 文档站主题升到 2.1，改为中性底 + 单站强调色
 
 ## 2.2.2
@@ -138,7 +172,8 @@ search: false
 
 ### ⚡ 优化改进
 
-- 技能说明去掉与参考页、加载规则表重复的内容，composer 脚本示例改指向 IDE 参考页
+- 技能 `SKILL.md` 的 composer 脚本示例改为指向 `references/ide.md`，不再与技能参考页重复
+- 技能 `references/config.md` 删去与加载规则表重复的条目
 
 ### 🐛 问题修复
 
@@ -157,7 +192,11 @@ search: false
 
 ### ⚡ 优化改进
 
-- npm 包名统一为 `@fxri/fxyin`
+- npm 包名统一为 `@fxri/fxyin`，变更集链路可正常消费
+
+### 📝 文档更新
+
+- 文档站更新日志补齐 2.2.0 版本块
 
 ## 2.2.0
 
@@ -177,6 +216,7 @@ search: false
 - 命令域 `skills`、`upgrade`、`scan` 随包提供，`skills` 为原生实现；`package`、`parity` 保留为本仓内部命令
 - `skills/` 随包提供两个 AI 技能——日常接入 `fxri-fxyin` 与 1.x 升级 `fxri-fxyin-upgrade`，含 `references/` 目录
 - `Fxri\Tooling\SkillInstaller` 在项目面目录生成技能入口薄壳，指向包内真源，不复制正文、不写全局目录
+- `tools/install-skills.php`（`--target`、`--check`、`--root`）供本仓库开发期使用，脚本不随包分发
 - `Fxri\Tooling\MetaGenerator` 渲染并校验 `.phpstorm.meta.php`，按字符串名称取对象的工厂方法可补全出具体类
 - `ConfigLoader` 支持递归扫描子目录与点号文件名
 - 分页壳 `Data\Page`（`total`、`records`、`page`、`size`），分页列表统一放在 `data.records`
@@ -195,6 +235,7 @@ search: false
 
 - `psr/log` 约束放宽为 `^1.1 || ^2.0 || ^3.0`，可与锁定 1.x 的宿主框架共存
 - 发布归档排除本地安装产物、文档站工具链与协作元数据，分发包不再携带 `node_modules`、`vendor` 与协作规则文件
+- 技能版本在 frontmatter 与正文首部双写，便于核对是否同步
 
 ## 2.1.2
 
@@ -215,6 +256,14 @@ search: false
 ## 2.1.1
 
 > 2026-10-28 发布
+
+### ⚡ 优化改进
+
+- 内置资源与全库统一 LF 行尾，语言包字节校验不再因平台差异出现本地通过、CI 失败
+- 门禁新增 PHP 8.5 废弃函数静态检查，本地即可拦截较旧 PHP 运行时看不见的废弃调用
+- 编码检查覆盖 CRLF、BOM 与非 UTF-8，乱码资源无法进入分发包
+- 发布包卫生检查校验行尾规则与开发配置导出排除，根因修复被误删时直接报错
+- 门禁前置检查 OpenSSL 可用性，环境缺失时给出明确指引而非误导性用例失败
 
 ### 🐛 问题修复
 
@@ -251,8 +300,9 @@ search: false
 
 ### ⚡ 优化改进
 
-- 1.6.1 对等项逐方法复核修正，对等矩阵与文档站对等说明补齐，能力项全部有 v2 目标（等价或覆盖）
-- 内置资源随包分发；`ext-curl` 列为建议依赖，未安装时 URL 级 HTTP 调用抛出明确异常
+- 逐方法复核 92 个门面、18 个全局函数与 27 个运行时方法，修正 `Text` 编解码/长度/时长/毫秒、`Math` 随机、`View` 序列化、`Env`/`fxy_env` 叠加、`Data` 层级、`Param` 对象/追加、`Uuid` 格式化、`File` 视频信息与旧令牌等矩阵目标
+- 对等矩阵、golden 测试与文档站对等说明补齐，1.6.1 能力项全部有可落地的 v2 目标（等价或覆盖）
+- 内置资源随包分发，发布包卫生检查覆盖 `resources`；`ext-curl` 列为建议依赖，未安装时 URL 级 HTTP 调用抛出明确异常
 
 ## 2.0.1
 
@@ -260,7 +310,7 @@ search: false
 
 ### 🐛 问题修复
 
-- 发布包不再包含 `.tasks`、`.trae`、`.agents` 与 1.x 的 `app/language`；`KernelBuilder::withConfigDir()` 对不存在的目录抛 `InvalidArgumentException`，不再静默得到空配置
+- 发布包不再包含 `.tasks`、`.trae`、`.agents` 与 1.x 的 `app/language`；`KernelBuilder::withConfigDir()` 对不存在的目录抛 `InvalidArgumentException`，避免静默得到空配置。
 
 ## 2.0.0
 
@@ -302,9 +352,11 @@ search: false
 
 ### ⚡ 优化改进
 
-- 全仓补齐参数与返回值类型声明
+- 全仓补齐参数与返回值类型声明，PHPStan level max 无错误
+- 以具名枚举取代整型 `type` 参数，并新增工具脚本扫描数字码回流
 - SQL 方言收敛为 MySQL 单实现，去掉多方言分支
 - 装配改为显式依赖注入，移除静态门面的隐式初始化与全局状态
+- 测试覆盖 196 个用例、342 条断言，覆盖配置、参数、SQL、安全、HTTP、文件、翻译与集成
 
 ### 🐛 问题修复
 

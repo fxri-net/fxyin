@@ -1,7 +1,7 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import siteNav from '../site-nav.json'
 import { fxriMarkdownTables } from './theme/markdown-tables'
-import { widthInitHeadEntry } from './theme/width-init'
+import { DEFAULT_WIDTH, widthInitHeadEntry } from './theme/width-init'
 
 // 站点描述与包信息共用一份，避免文档与 composer.json 描述漂移
 const DESCRIPTION = '风音框架：可被任意 PHP 框架无缝接入的辅助框架'
@@ -50,6 +50,8 @@ export default defineConfig({
     transformItems: (items) => items.filter((item) => !/(^|\/)404(\.html)?$/.test(item.url)),
   },
   themeConfig: {
+    // 站点默认宽度：与 width-init 首帧脚本同一份真源，宽度偏好开关据此回落
+    fxri: { defaultWidth: DEFAULT_WIDTH },
     // 导航栏 logo（字符串路径由 VitePress 自动拼接 base 前缀）
     logo: '/logo.png',
     // 导航与侧栏的唯一真源：docs/site-nav.json（toolkit docs nav check 按同一份数据校验）
@@ -86,5 +88,5 @@ export default defineConfig({
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '菜单',
     socialLinks: [{ icon: 'github', link: githubRepo }],
-  },
+  } as DefaultTheme.Config & { fxri?: { defaultWidth?: 'wide' | 'narrow' } },
 })
