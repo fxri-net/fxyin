@@ -8,10 +8,13 @@ import { fileURLToPath } from "node:url"
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const isWindows = process.platform === "win32"
 
+// 参数（可组合，语义如下）：
+//   --skip-code  跳过 composer/php 代码门禁
+//   --skip-docs  跳过全部文档站步骤（构建 + toolkit docs check，供 CI 拆出 docs:build）
+//   --full       全量层：忽略本地改动面裁剪，强制构建文档站（等价 CI 口径）
 const flags = new Set(process.argv.slice(2))
 const skipCode = flags.has("--skip-code")
 const skipDocs = flags.has("--skip-docs")
-// --full 强制全量：忽略本地改动面判断，等价于 CI 口径
 const full = flags.has("--full")
 // CI 环境一律构建文档：本地按改动面裁剪只服务于开发效率，不能让 CI 漏检内链
 const ciValue = process.env.CI ?? ""
@@ -75,12 +78,10 @@ const steps = [
   { label: "变更集规范（.changeset）", command: "node scripts/check-changeset.mjs" },
   { label: "技能薄壳新鲜度（fxyin skills --check）", run: checkSkillShells },
   { label: "更新日志镜像（CHANGELOG → docs）", command: "node scripts/check-changelog-doc.mjs" },
-  { label: "文档站主题一致（toolkit docs theme check）", run: checkDocsTheme },
-  { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav },
-  { label: "文档站标题与索引一致", run: checkDocsTitles },
+  // 文档站步骤只留一个入口：构建后经 toolkit docs check 一次覆盖主题 / 导航 / 产物（404 排除）/ 标题四项；
   // 该步含 docs:typecheck，本地跳过时文档类型检查一并跳过，由 CI 部署工作流每次推送全量构建兜底；
-  // 产物断言必须晚于构建，故与构建串在同一步内执行
-  { label: "文档站构建（类型检查 + 内链检查 + 404 排除）", run: buildAndCheckDocsDist, skip: skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、CHANGELOG.md、README.md、依赖清单" }
+  // 产物断言必须晚于构建，故构建与校验串在同一步内执行
+  { label: "文档站构建与校验（typecheck + 死链 + toolkit docs check：主题 / 导航 / 产物 / 标题）", run: buildAndCheckDocsDist, skip: skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、CHANGELOG.md、README.md、依赖清单" }
 ]
 
 /**
@@ -109,47 +110,13 @@ function checkSkillShells() {
 }
 
 /**
- * 文档站主题一致性：全局 toolkit 可用时执行 docs theme check，未安装时打印跳过。
- *
- * @return {{code: number, output: string}} 退出码与输出
- */
-function checkDocsTheme() {
-  const probe = spawnSync("toolkit", ["docs", "theme", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) return { code: 0, output: "跳过文档站主题检查（未检测到 toolkit docs theme）" }
-  return runCommand("toolkit", ["docs", "theme", "check"])
-}
-
-/**
- * 文档站导航规范：全局 toolkit 可用时执行 docs nav check，未安装时打印跳过。
- *
- * @return {{code: number, output: string}} 退出码与输出
- */
-function checkDocsNav() {
-  const probe = spawnSync("toolkit", ["docs", "nav", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) return { code: 0, output: "跳过文档站导航检查（未检测到 toolkit docs nav）" }
-  return runCommand("toolkit", ["docs", "nav", "check"])
-}
-
-/**
- * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过。
- *
- * @return {{code: number, output: string}} 退出码与输出
- */
-function checkDocsTitles() {
-  const probe = spawnSync("toolkit", ["docs", "titles", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) return { code: 0, output: "跳过文档站标题检查（未检测到 toolkit docs titles）" }
-  return runCommand("toolkit", ["docs", "titles", "check"])
-}
-
-/**
- * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题），未安装时打印跳过。
+ * 文档站全量校验：经本仓既有包装 scripts/toolkit.mjs 调用 docs check（主题 / 导航 / 产物 / 标题），
+ * 未装全局 toolkit 时由包装按既有语义跳过并告警。
  *
  * @return {{code: number, output: string}} 退出码与输出
  */
 function checkDocsDist() {
-  const probe = spawnSync("toolkit", ["docs", "check", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) return { code: 0, output: "跳过文档站产物检查（未检测到 toolkit docs check）" }
-  return runCommand("toolkit", ["docs", "check"])
+  return runCommand("node", ["scripts/toolkit.mjs", "docs", "check"])
 }
 
 /**

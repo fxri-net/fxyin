@@ -34,8 +34,8 @@ test:
     # 镜像内已把 Packagist 源指向腾讯云镜像，这里只需解析依赖
     # 仓库不提交 composer.lock，由当前 PHP 版本自行解析依赖
     - composer update --no-interaction --prefer-dist --no-progress
-    # 文档站构建在 pages 阶段单独执行，此处跳过
-    - node scripts/verify.mjs --skip-docs
+    # 步骤清单真源是 scripts/verify.mjs；文档站构建在 pages 阶段单独执行，此处跳过全部文档站步骤
+    - pnpm verify --skip-docs
 
 pages:
   stage: pages
