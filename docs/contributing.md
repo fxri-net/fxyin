@@ -113,7 +113,7 @@ toolkit task check        # 校验任务档案结构，必须零错误
 
 ## 文档站维护
 
-- 页面是 `docs/` 下的 Markdown，导航与侧栏在 `docs/.vitepress/config.mts`；新增页面必须同步加条目，否则只能靠直接输入地址访问。
+- 页面是 `docs/` 下的 Markdown，导航与侧栏的单一真源是 `docs/site-nav.json`（`config.mts` 只做引用展开）；新增页面必须同步加条目，否则只能靠直接输入地址访问。
 - `docs/changelog.md` 由脚本生成，页面内已注明请勿手改；要改内容请改根 `CHANGELOG.md` 后重新同步。
 - 构建期会校验 Markdown 内的站内链接，死链直接导致构建失败，改完文档跑一次 `pnpm docs:build`。
 - 站点图片放在 `docs/public/`，`logo.png` 与 `og-image.png` 分别用于导航栏与社交分享卡片。

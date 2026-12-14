@@ -92,12 +92,12 @@ $kernel = KernelBuilder::make()->build();
 | 文档 | 适合谁 |
 | --- | --- |
 | [快速开始](./getting-started) | 第一次接触，想先把框架跑起来 |
+| [接入](./integration) | 把内核绑进 ThinkPHP 并映射异常响应 |
+| [内核装配](./kernel) | 查装配项、缺省行为与不可变约束 |
+| [IDE 元数据](./ide) | 想让工厂方法在编辑器里补全出具体类 |
 | [升级总览](./upgrade/) | 从 1.x 升级，需要路线与步骤 |
 | [API 对照](./upgrade/api) | 查旧 API 对应的新写法 |
-| [数字码对照](./upgrade/codes) | 查旧数字码对应的具名枚举 |
-| [门面方法对照](./upgrade/facades) | 按门面类查旧方法对应的新入口 |
 | [更新日志](./changelog) | 查各版本变更内容 |
-| [IDE 元数据](./ide) | 想让工厂方法在编辑器里补全出具体类 |
 
 ## 环境要求
 
