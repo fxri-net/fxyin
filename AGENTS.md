@@ -43,6 +43,8 @@
 
 发版流程以全局技能 `fxri-release-changelog`（随 `@fxri/toolkit` 分发）为准。本仓只保留以下约束：
 
+- **入口**：`pnpm changelog:version`（聚合脚本：`release bump` 递增版本并消费变更集，随后由 `sync-version.mjs` 把版本回写 `src/Package.php` 的版本常量）。
+- **派生同步**：`pnpm sync:changelog-doc` 同步更新日志镜像页；只改版本常量而不重跑递增时用 `pnpm sync:version`。
 - 变更集条目逐条以 `- 类型：描述` 书写；影响对外行为的改动必须建变更集。
 - 版本与 CHANGELOG 改动单独提交，不与任务收尾混批。
 - 发布前必须跑 `pnpm verify`，任一步失败即中止，不得进入提交、打标签、发布。
