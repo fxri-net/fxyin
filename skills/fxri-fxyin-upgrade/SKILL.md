@@ -1,9 +1,9 @@
 ---
 name: fxri-fxyin-upgrade
-description: 风音框架（fxri/fxyin）1.x 升级 2.x 的迁移指引：体检画像、旧 API 统计、只减不增基线、S、M、L 路线、八阶段验收与回滚、旧新写法映射。只要本次要把风音框架从 1.x 升到 2.x——评估改动量与路线、按阶段推进并设置门禁、改写旧调用、为多人并行迁移设基线，就加载；用户没点名也算。进入后按首屏分诊取用，没有对应条款直接退出，不必读完。不适用于：PHP 版本升级、Composer 接入本身、独立扩展模块的范围判定。
+description: 风音框架（fxri/fxyin）1.x 升级 2.x 的迁移指引：体检画像、旧 API 统计、只减不增基线、S、M、L 路线、八阶段验收与回滚、旧新写法映射。只要本次要把风音框架从 1.x 升到 2.x——评估改动量与路线、按阶段推进并设置门禁、改写旧调用、为多人并行迁移设基线，就加载；用户没点名也算。不适用于：PHP 版本升级、Composer 接入本身、独立扩展模块的范围判定。
 license: Apache-2.0
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
   tier: optional
   triggers: [1.x 升级 2.x, 迁移 fxyin, 门面移除, extend/fxri/base, 对等矩阵, 基线]
   author: fxri
@@ -12,7 +12,7 @@ metadata:
 
 # 风音框架（fxri/fxyin）1.x 升级 2.x
 
-> 本技能版本 1.0.8（随 fxri/fxyin 同批分发）。
+> 本技能版本 1.0.9（随 fxri/fxyin 同批分发）。
 >
 > 本技能只承载框架通用的迁移步骤与对照关系。升级后的响应结构、配置加载写法统一指回 `fxri-fxyin` 技能中的 `response.md` 与 `config.md`，此处不重复；未安装该技能时，读 `toolkit skill status` 打印的技能源目录下同名文件。业务项目的迁移优先级、过渡层去留、对外协议变更排期属于项目自身决策，以项目任务记录为准。
 
