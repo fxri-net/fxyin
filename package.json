@@ -1,6 +1,6 @@
 {
   "name": "@fxri/fxyin",
-  "version": "2.2.14",
+  "version": "2.2.15",
   "private": true,
   "description": "风音框架：面向 PHP 8.2 的轻量开发辅助框架。",
   "license": "Apache-2.0",
