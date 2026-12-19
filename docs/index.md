@@ -3,6 +3,9 @@ layout: home
 # 首页无正文 h1，显式给 title 避免浏览器标签出现「风音框架 - 风音框架」重复
 title: 可接入任意 PHP 项目的辅助框架
 
+heroAside:
+  component: FxHeroCard
+
 hero:
   name: 风音框架
   text: 可接入任意 PHP 项目的辅助框架
