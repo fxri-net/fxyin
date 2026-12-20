@@ -15,7 +15,7 @@ final class Package
     public const NAME = 'fxri/fxyin';
 
     /** 当前版本号 */
-    public const VERSION = '2.2.16';
+    public const VERSION = '2.2.17';
 
     /**
      * 返回包标识与版本号。
