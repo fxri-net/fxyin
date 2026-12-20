@@ -24,6 +24,9 @@
 | C-5 | 多方一致 | 改能力时：能力、文档与升级指南逐面核对；由 `fxyin parity`、`fxyin scan`、`docs titles` 与更新日志镜像共同守护 | common | [common.md](./common.md)、`scripts/verify.mjs` |
 | C-6 | 迁移备份 | 写升级与迁移时：先备份、失败可回滚，升级文档给对照与检查清单 | common | [common.md](./common.md)、`docs/upgrade/` |
 | C-7 | 发版入口与派生 | 发版时：入口、派生同步与门禁以 AGENTS.md「发版链路」节为单一真源，技能与工具按此读取，不另写命令 | common | [AGENTS.md](../../AGENTS.md) |
+| C-8 | 单一真源 | 写枚举与清单时：同一事实只留一处定义，其余位置派生或校验；细则见概念「单一真源」 | common | [common.md](./common.md) |
+| C-9 | 发布面边界 | 写变更集与发布说明时：用户可见变化进用户分组，本仓开发侧变化进主日志维护者分组，不混入用户条目；细则见概念「发布面边界」 | common | [common.md](./common.md) |
+| C-10 | 子进程流式输出 | 启动长耗时子进程时：边执行边转发输出、需要诊断时同时捕获；CLI 进度走 stderr、JSON 纯净，并行不交织，长任务静默给心跳；细则见概念「子进程流式输出」 | common | [common.md](./common.md) |
 
 ## 三、用法说明
 
