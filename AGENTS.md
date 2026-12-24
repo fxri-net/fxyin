@@ -39,18 +39,6 @@
 - 提交信息遵循 `.trae/rules/git-commit-message.md`（若存在）或遵循：全中文标题、`类型：描述` 全角冒号、祈使句、30 汉字内。
 - **降级不静默**：用户显式传入的值无法采纳时不得静默忽略——可继续则 stderr 告警说明「忽略了什么、回落到什么」，不可继续则报错并以非 0 退出码终止。
 
-## 发版链路
-
-发版流程以全局技能 `fxri-release-changelog`（随 `@fxri/toolkit` 分发）为准。本仓只保留以下约束：
-
-- **入口**：`pnpm changelog:version`（聚合脚本：`release bump` 递增版本并消费变更集，随后由 `sync-version.mjs` 把版本回写 `src/Package.php` 的版本常量）。
-- **派生同步**：`pnpm sync:changelog-doc` 同步更新日志镜像页；只改版本常量而不重跑递增时用 `pnpm sync:version`。
-- 变更集条目逐条以 `- 类型：描述` 书写；影响对外行为的改动必须建变更集。
-- 版本与 CHANGELOG 改动单独提交，不与任务收尾混批。
-- 发布前必须跑 `pnpm verify`，任一步失败即中止，不得进入提交、打标签、发布。
-- 提交落盘后打 `vX.Y.Z` 标签并核对存在；发布到包仓库（Packagist）。
-- 推送前先列出全部已配置远端清单，经用户确认后逐一推送。
-
 ## 本仓库能力自举
 
 - skills：需要查阅技能指引时，直接读仓库内 `skills/` 下的 `SKILL.md` 与 `references/`，全局副本仅在发版后同步，仓库内与全局不一致时以仓库内为准。

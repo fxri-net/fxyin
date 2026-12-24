@@ -1,12 +1,12 @@
 <!-- toolkit-charter: v1.0 -->
 # 项目协作规范索引
 
-> 本文件为规范载体唯一入口与唯一权威；规范全貌见下方索引，条文见各分册。
-> 读面纪律：`history.md` / `retired.md` 属归档面，仅在审计 / 恢复时读，不在常规读面。
+> 本文件为项目公约唯一入口与唯一权威：按索引「当前语义」判断是否命中，命中即读归属分册或「单一事实源」，无命中即止；同一条文跨层冲突以最内层为准。
+> `history.md` / `retired.md` 属归档面，仅审计 / 恢复时读。
 
 ## 一、端清单
 
-> 端名与任务 frontmatter 的 `scope` 取值共用同一套词表；保留字 `index` / `common` 不得作端名。
+> 端名与任务 frontmatter 的 `scope` 取值共用同一套词表；保留字 `index` / `common` 不得作端名。本项目采用条文式，条文全文落归属分册。
 
 | 端名 | 说明 |
 | --- | --- |
@@ -23,13 +23,7 @@
 | C-4 | 发版链路 | 发版时：变更说明 → 版本 → CHANGELOG → 升级对照 → 标签；由 `sync-version` 与 `check-changelog-doc` 守护 | common | [common.md](./common.md)、`scripts/sync-version.mjs` |
 | C-5 | 多面一致 | 改能力时：能力、文档与升级指南逐面核对；由 `fxyin parity`、`fxyin scan`、`docs titles` 与更新日志镜像共同守护 | common | [common.md](./common.md)、`scripts/verify.mjs` |
 | C-6 | 迁移备份 | 写升级与迁移时：先备份、失败可回滚，升级文档给对照与检查清单 | common | [common.md](./common.md)、`docs/upgrade/` |
-| C-7 | 发版入口与派生 | 发版时：入口、派生同步与门禁以 AGENTS.md「发版链路」节为单一真源，技能与工具按此读取，不另写命令 | common | [AGENTS.md](../../AGENTS.md) |
+| C-7 | 发版入口与派生 | 发版时：入口、派生同步与门禁以本条为单一真源，技能与工具按此读取，不另写命令 | common | [common.md](./common.md) |
 | C-8 | 单一真源 | 写枚举与清单时：同一事实只留一处定义，其余位置派生或校验；细则见概念「单一真源」 | common | [common.md](./common.md) |
 | C-9 | 发布面边界 | 写变更集与发布说明时：用户可见变化进用户分组，本仓开发侧变化进主日志维护者分组，不混入用户条目；两层均保留具体变化与可验证数据，只限制无价值内部信息；细则见概念「发布面边界」 | common | [common.md](./common.md) |
 | C-10 | 子进程流式输出 | 启动长耗时子进程时：边执行边转发输出、需要诊断时同时捕获；CLI 进度走 stderr、JSON 纯净，并行不交织，长任务静默给心跳；细则见概念「子进程流式输出」 | common | [common.md](./common.md) |
-
-## 三、用法说明
-
-- **载体形态**：本项目采用「条文式」，条文全文落在本载体分册，本载体即项目唯一规范载体。
-- **本项目约定**：`scope` 取端清单的 `frame` / `facade`，全端通用任务写 `common`。任务区文本治理中的「跨仓库改动各自归档」与「归档块不可变」已由全局规则与全局技能 `fxri-plan-task` 承载，本载体不重复。
-- **读写与维护**：读面与读写判定、写入归属、语义修订与退休流程一律见全局技能 `fxri-plan-task` 的 charter-spec，本载体不另述。
